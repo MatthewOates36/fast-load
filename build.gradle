@@ -71,7 +71,9 @@ afterEvaluate {
         }
         repositories {
             maven {
-                url = providers.gradleProperty('matthewo.publish.secret').getOrElse("")
+                name = "matthewo"
+                url = providers.gradleProperty('matthewo.maven.publish.url').get()
+                credentials(PasswordCredentials)
             }
         }
     }
