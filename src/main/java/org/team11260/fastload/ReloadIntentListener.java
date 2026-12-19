@@ -20,6 +20,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -82,7 +83,11 @@ public class ReloadIntentListener {
                 @Override
                 public ClassLoader createOnBotJavaClassLoader() {
                     // new classloader will be used by ClassManager to load items from the fast load jar
-                    return new TeamCodeClassLoader(FAST_LOAD_JAR.getPath(), ReloadIntentListener.class.getClassLoader());
+                    return new TeamCodeClassLoader(
+                            FAST_LOAD_JAR.getPath(),
+                            ReloadIntentListener.class.getClassLoader(),
+                            new HashSet<>(Collections.list(dexFile.entries()))
+                    );
                 }
 
                 @Override
